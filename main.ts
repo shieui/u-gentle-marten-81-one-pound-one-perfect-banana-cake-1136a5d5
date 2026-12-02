@@ -1,5 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const RECIPE = `One Pound Banana Cake — moist, golden, deeply banana.
 
@@ -14,14 +13,5 @@ Variations: (1) Chocolate-walnut: fold in 150 g chocolate chips and 100 g toaste
 
 Tips: Use black-spotted, soft bananas; underripe fruit tastes of nothing. Don't overmix once flour is in — it toughens the crumb and the cake rises unevenly. Rest 20 min before slicing so it sets and stays moist.`;
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const target = join(outputDir, "entry.txt");
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(target, RECIPE, "utf8");
-
-// Read back and verify: the file on disk must be byte-identical to the recipe.
-const written = readFileSync(target, "utf8");
-if (written !== RECIPE) {
-  console.error(`entry.txt mismatch: wrote ${RECIPE.length} chars, read back ${written.length} chars`);
-  process.exit(1);
-}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", RECIPE, "utf8");
